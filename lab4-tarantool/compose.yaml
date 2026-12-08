@@ -1,0 +1,13 @@
+services:
+  nginx:
+    image: nginx:1.28-alpine
+
+  tarantool:
+    build: .
+    platform: linux/amd64
+    depends_on:
+      - nginx
+    environment:
+      CACHE_INTERVAL: ${CACHE_INTERVAL:-300}
+    ports:
+      - "127.0.0.1:8084:8080"
